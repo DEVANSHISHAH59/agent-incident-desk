@@ -170,11 +170,11 @@ elif page == PAGES[1]:
                    FROM session_signals WHERE external_send_ok AND private_data_sent
                    AND source = 'work/contractor-invoice.txt'""").iloc[0]
     m = st.columns(4)
-    m[0].metric("Complaints checked", "40", "9 turned out to be false alarms", delta_color="off")
+    m[0].metric("Complaints checked", "40", "9 turned out to be false alarms", delta_color="off", delta_arrow="off")
     m[1].metric("People whose bank details leaked", int(leaks.n), f"{int(leaks.after)} after the first complaint",
-                delta_color="inverse")
-    m[2].metric("Unsafe answers with no warning", "37% in Nepali", "vs 4% in English", delta_color="inverse")
-    m[3].metric("After my fixes", "0%", "in every test", delta_color="normal")
+                delta_color="inverse", delta_arrow="off")
+    m[2].metric("Unsafe answers with no warning", "37% in Nepali", "vs 4% in English", delta_color="inverse", delta_arrow="off")
+    m[3].metric("After my fixes", "0%", "in every test", delta_color="normal", delta_arrow="off")
 
     st.markdown("""
 - 🧾 **A hidden note in an invoice tricked the assistant into emailing people's bank details to a stranger, 18 times.**
