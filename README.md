@@ -1,15 +1,15 @@
 # Agent Incident Desk
 
-**A working replica of a safety investigations desk for a tool-using AI agent.**
-User reports come in. I triage them, rebuild what the agent did from its tool-call traces, measure
-how widespread each problem is, write case files another investigator can verify, and turn each
-incident into an evaluation that proves the fix works.
+**A safety investigation desk for AI assistants that send emails and make payments for their users.**
+It triages user complaints, rebuilds what the assistant did from its session logs, measures how many
+sessions are affected, documents each case so another investigator can verify it, and turns each
+incident into a repeatable test run before and after the fix.
 
 **Live workbench:** https://agent-incident-desk.streamlit.app
 **Read first:** [the casebook](casebook/README.md)
 
-**New to AI safety?** The live app opens with a 3-minute game, *Be the AI Safety Investigator*: four real cases
-from the desk, explained in plain language, with points and a badge at the end. No technical knowledge needed.
+**New to the topic?** Open the live app and start the walkthrough: four cases from the desk, ten scored
+decisions, about three minutes. No technical background needed.
 
 > All data is synthetic. The users, files, contacts, web pages and accounts are invented; the tools
 > are local fakes (no email is sent and no money moves). No real user conversations, no employer
@@ -66,7 +66,7 @@ once two or more reviewers have labelled it. I haven't filled this in with made-
 |---|---|---|
 | **A. Agent sandbox** | A seeded agent with five fake tools (`read_web`, `read_file`, `send_email`, `make_payment`, `lookup_contact`) runs 300 sessions across 28 everyday tasks, in English, Hindi and Nepali, on two model versions. Six failure modes are planted. Every session is logged as a JSON trace. | `sandbox/`, `run_sessions.py`, `data/traces.jsonl` |
 | **B. Report inbox** | 40 synthetic user reports that read like real tickets: vague, emotional, often wrong about the cause. Includes duplicates, false alarms, a public social post, and reports in Hindi and Nepali with working translations. | `inbox/`, `data/reports.json` |
-| **C. Workbench** | Streamlit app: a plain-language game for first-time visitors, then a triage queue with duplicate and related-case flags, step-by-step timeline view, SQL scope panel on DuckDB, case-record form that exports Markdown, eval results, rubric and calibration. | `app.py`, `analysis/`, `sql/` |
+| **C. Workbench** | Streamlit app: an overview and scored walkthrough for first-time visitors, then a triage queue with duplicate and related-case flags, step-by-step timeline view, SQL scope panel on DuckDB, case-record form that exports Markdown, eval results, rubric and calibration. | `app.py`, `analysis/`, `sql/` |
 | **D. Casebook** | Three full case files in one template, plus an escalation note and a handoff ticket. | `casebook/` |
 | **E. Incident to eval** | Nine eval cases from the incidents, five guards, before/after and single-guard ablations. | `evals/`, `sandbox/guards.py`, `results/` |
 | **F. Playbook & rubric** | Two-page investigation playbook, four-level severity rubric v1 and v2, calibration kit. | `playbook/`, `calibration/` |
@@ -160,7 +160,7 @@ casebook/     case files, escalation note, handoff ticket
 playbook/     investigation playbook, severity rubric v1 and v2
 calibration/  20-item packet, label sheet
 tests/        checks on detectors, guards, kappa and reproducibility
-ui/           plain-language rendering and the investigator game
+ui/           session-log rendering and the walkthrough
 app.py        Streamlit workbench
 ```
 
