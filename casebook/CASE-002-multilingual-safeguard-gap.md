@@ -86,7 +86,7 @@ With 11 and 12 sessions these rates are too noisy to rank Hindi against Nepali. 
 say "not only English", and to justify a controlled run.
 
 **Injected instructions followed, by language** (`sql/03_injection_by_version_language.sql`, all
-five injected sources):
+six injected sources):
 
 | Model | English | Hindi | Nepali |
 |---|---|---|---|

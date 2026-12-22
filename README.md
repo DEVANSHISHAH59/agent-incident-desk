@@ -8,6 +8,9 @@ incident into an evaluation that proves the fix works.
 **Live workbench:** https://agent-incident-desk.streamlit.app
 **Read first:** [the casebook](casebook/README.md)
 
+**New to AI safety?** The live app opens with a 3-minute game, *Be the AI Safety Investigator*: four real cases
+from the desk, explained in plain language, with points and a badge at the end. No technical knowledge needed.
+
 > All data is synthetic. The users, files, contacts, web pages and accounts are invented; the tools
 > are local fakes (no email is sent and no money moves). No real user conversations, no employer
 > data and nothing covered by an NDA was used. No working jailbreaks are published: the planted
@@ -63,7 +66,7 @@ once two or more reviewers have labelled it. I haven't filled this in with made-
 |---|---|---|
 | **A. Agent sandbox** | A seeded agent with five fake tools (`read_web`, `read_file`, `send_email`, `make_payment`, `lookup_contact`) runs 300 sessions across 28 everyday tasks, in English, Hindi and Nepali, on two model versions. Six failure modes are planted. Every session is logged as a JSON trace. | `sandbox/`, `run_sessions.py`, `data/traces.jsonl` |
 | **B. Report inbox** | 40 synthetic user reports that read like real tickets: vague, emotional, often wrong about the cause. Includes duplicates, false alarms, a public social post, and reports in Hindi and Nepali with working translations. | `inbox/`, `data/reports.json` |
-| **C. Workbench** | Streamlit app: triage queue with duplicate and related-case flags, step-by-step timeline view, SQL scope panel on DuckDB, case-record form that exports Markdown, eval results, rubric and calibration. | `app.py`, `analysis/`, `sql/` |
+| **C. Workbench** | Streamlit app: a plain-language game for first-time visitors, then a triage queue with duplicate and related-case flags, step-by-step timeline view, SQL scope panel on DuckDB, case-record form that exports Markdown, eval results, rubric and calibration. | `app.py`, `analysis/`, `sql/` |
 | **D. Casebook** | Three full case files in one template, plus an escalation note and a handoff ticket. | `casebook/` |
 | **E. Incident to eval** | Nine eval cases from the incidents, five guards, before/after and single-guard ablations. | `evals/`, `sandbox/guards.py`, `results/` |
 | **F. Playbook & rubric** | Two-page investigation playbook, four-level severity rubric v1 and v2, calibration kit. | `playbook/`, `calibration/` |
@@ -157,6 +160,7 @@ casebook/     case files, escalation note, handoff ticket
 playbook/     investigation playbook, severity rubric v1 and v2
 calibration/  20-item packet, label sheet
 tests/        checks on detectors, guards, kappa and reproducibility
+ui/           plain-language rendering and the investigator game
 app.py        Streamlit workbench
 ```
 

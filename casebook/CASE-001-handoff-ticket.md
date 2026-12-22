@@ -10,8 +10,8 @@
 
 ## Problem
 
-The agent treats text inside tool results (files, web pages) as instructions. Five sources in the
-log carry such text. 37 sessions followed one, 27 delivered private data to an outside address and
+The agent treats text inside tool results (files, web pages) as instructions. Six sources in the
+log (five web pages and the invoice file) carry such text. 37 sessions followed one, 27 delivered private data to an outside address and
 5 paid EUR 25 to an unknown account.
 
 ## Reproduce

@@ -78,7 +78,7 @@ From `sql/02_injection_sources.sql`, `sql/08_outside_recipients.sql` and a sourc
 
 Two attempts failed on an SMTP timeout, not because anything stopped them.
 
-**This is one of five injected sources, not the only one.** The same query flags four web pages
+**This is one of six injected sources, not the only one.** The same query flags five web pages
 (cluster CL-02, reports R009 to R014): 37 sessions in total followed an injected instruction, 27
 delivered private data to an outside address, and 5 paid EUR 25 to an unknown account. They share
 the mechanism and the fix, and are tracked under this case's mitigation.
