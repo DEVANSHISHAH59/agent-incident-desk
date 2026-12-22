@@ -1,0 +1,5 @@
+signs,auc_new_task,auc_new_framework,auc_new_framework_lo,auc_new_framework_hi
+All 25 signs,0.859,0.805,0.776,0.836
+Log length only,0.764,0.768,0.739,0.805
+Repeated turns only,0.71,0.736,0.708,0.766
+Repeated turns and lines (shipped),0.828,0.846,0.815,0.873

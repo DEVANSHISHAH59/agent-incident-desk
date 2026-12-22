@@ -1,0 +1,4 @@
+# Only needed to retrain the detector. The app itself does not use these.
+-r requirements.txt
+scikit-learn>=1.8
+scipy>=1.14

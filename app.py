@@ -13,7 +13,7 @@ import streamlit as st
 from analysis.calibration import agreement_report, interpret
 from analysis.db import connect, read_sql, sql_files
 from analysis.triage import triage_queue
-from ui import game
+from ui import detector_page, game
 from ui.plain import LANG, SEVERITY, render_log, sev_pill, verdict
 
 ROOT = Path(__file__).resolve().parent
@@ -98,7 +98,7 @@ def md(path: Path) -> str:
 Q, TR, EV = queue(), traces(), evals()
 
 # ---------------------------------------------------------------- navigation
-PAGES = ["Overview", "Walkthrough", "Complaints", "Session log", "Scope", "Fix results", "Documents"]
+PAGES = ["Overview", "Walkthrough", "Complaints", "Session log", "Scope", "Fix results", "Failure detector", "Documents"]
 ss = st.session_state
 ss.setdefault("page", PAGES[0])
 ss.setdefault("_last_page", PAGES[0])
@@ -132,7 +132,8 @@ st.markdown(f"""
   <p class="lead">A safety investigation desk for AI assistants that send emails and make payments for their users.</p>
   <p class="sub">It takes user complaints, rebuilds what the assistant did from its session logs, measures how many
   people were affected, and tests whether a fix holds.</p>
-  <p class="by">Portfolio project by Devanshi Shah. All people, accounts and conversations are synthetic.</p>
+  <p class="by">Portfolio project by Devanshi Shah. The desk's people, accounts and conversations are synthetic. The failure
+  detector uses public logs from real AI agents.</p>
 </div>
 """, unsafe_allow_html=True)
 st.segmented_control("Section", PAGES, key="page", on_change=_keep_page, label_visibility="collapsed")
@@ -153,9 +154,10 @@ if page == "Overview":
   the before-and-after numbers.</p></div>
 </div>
 """, unsafe_allow_html=True)
-    a, b, _ = st.columns([1, 1, 2])
+    a, b, c, _ = st.columns([1, 1, 1, 1])
     a.button("Start the walkthrough", type="primary", width="stretch", on_click=go, args=("Walkthrough",))
     b.button("Browse complaints", width="stretch", on_click=go, args=("Complaints",))
+    c.button("Try the failure detector", width="stretch", on_click=go, args=("Failure detector",))
 
     st.markdown("### Findings")
     st.markdown("""
@@ -178,12 +180,14 @@ if page == "Overview":
 3. **Safety behaviour depended on language.** The first Hindi fix missed 7.2% of cases because of a word-matching
    bug a Hindi reader would catch. The corrected check closes it.
 4. **9 of 40 complaints had no supporting evidence.** They were closed with a written reason instead of escalated.
+5. **On 1,537 logs from real AI agents, two simple signs spotted looping better than 25** on frameworks the detector
+   had never seen. Four other detectors were close to guessing there, so they were rejected.
 """)
     with st.expander("Method and limitations"):
         st.markdown("""
 - The assistant is a seeded simulation, not a language model, so every number can be reproduced exactly. The log
   format matches what a real agent produces, so a real model can replace it without changing the desk.
-- Detectors use only what the logs show. They were checked against the planted ground truth.
+- The desk's incident signals use only what the logs show. They were checked against the planted ground truth.
 - Production counts per language are small (9 to 29 sessions), so effect sizes come from controlled test runs
   of 400 to 1,500 each.
 - The severity rubric has not yet been through an independent calibration round.
@@ -382,6 +386,11 @@ elif page == "Fix results":
         abl = e.pivot_table(index="case_id", columns="config", values="failure_rate_pct")
         st.dataframe(abl[["no_guards", "G1_only", "G1v2_only", "G2_only", "G3_only", "G4_only", "G5_only",
                           "G5v2_only", "guards_v1", "guards_v2"]], width="stretch")
+    next_button("Failure detector", "Next: Failure detector")
+
+# ================================================================= FAILURE DETECTOR
+elif page == "Failure detector":
+    detector_page.render()
     next_button("Documents", "Next: Documents")
 
 # ================================================================= DOCUMENTS

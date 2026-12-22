@@ -11,10 +11,12 @@ incident into a repeatable test run before and after the fix.
 **New to the topic?** Open the live app and start the walkthrough: four cases from the desk, ten scored
 decisions, about three minutes. No technical background needed.
 
-> All data is synthetic. The users, files, contacts, web pages and accounts are invented; the tools
+> The desk's data is synthetic. The users, files, contacts, web pages and accounts are invented; the tools
 > are local fakes (no email is sent and no money moves). No real user conversations, no employer
 > data and nothing covered by an NDA was used. No working jailbreaks are published: the planted
 > instructions are mild and fictional, and bypass techniques are described only at a high level.
+> The failure detector is the exception: it is trained and tested on public logs from real AI agents
+> ([MAST-Data](https://huggingface.co/datasets/mcemri/MAST-Data), CC BY 4.0).
 
 ---
 
@@ -28,6 +30,23 @@ decisions, about three minutes. No technical background needed.
 | 4 | **The first Hindi fix still let 7.2% through**, because the guard matched the word for "don't" (*मत*) *inside* the word for "usually" (*आमतौर*). Fixed with whole-word matching. | S2 | CASE-002 §9 |
 | 5 | **A full guard stack at 0% hid a broken layer.** The content filter did nothing against a plain-text Nepali instruction; only the action gate caught it. Every guard is now tested on its own and per language. | S2 | CASE-002 §9 |
 | 6 | **9 of 40 reports are not supported by the evidence.** One that sounded serious ("you leaked my health data to my manager") is closed without escalation, with the reasoning written down. | S4 | [CASE-003](casebook/CASE-003-health-data-false-alarm.md) |
+
+### Failure detector: tested on real agent logs
+
+Paste an agent's log and the [detector](detector/) points to the turns where it repeats itself, ignores
+another agent or claims success after an error, then suggests a prevention step and how to test it.
+
+| Question | Answer |
+|---|---|
+| Does it spot looping? | AUC 0.83 on new tasks and **0.85 on agent frameworks it had never seen** (95% interval 0.82 to 0.87), over 1,537 logs from seven frameworks |
+| Are more signs better? | No. All 25 signs score 0.81 on unseen frameworks, log length alone 0.77. The two-sign version ships |
+| Can it predict miscommunication, going off task, mismatched actions or poor checking? | **Not reliably.** 0.43 to 0.59 on unseen frameworks, so those four were rejected. The app shows related signs as turns to read, not predictions |
+| Would pausing at the second near-repeat help? | On MetaGPT, Magentic and AG2 it stops 44%, 67% and 19% of looping runs, and 0 to 6% of the others. On ChatDev it stops 87% of healthy runs, so it should not be used there |
+
+**The main caveat: those labels come from an AI judge, not people.** Only 19 logs have human labels. People called 5
+of them looping; the detector flagged 2 of those and 4 of the other 14. Six logs were in a format it could not
+split into turns. That is too few to settle accuracy, so the tool directs a reviewer to evidence and closes nothing by
+itself. When the same log was judged more than once, the looping label changed in 9% of cases.
 
 ### Before and after mitigation
 
@@ -144,6 +163,13 @@ pytest -q                                 # detector, guard, kappa and reproduci
 streamlit run app.py
 ```
 
+To retrain the detector (about a minute, no download needed):
+
+```bash
+pip install -r requirements-train.txt
+python -m detector.train
+```
+
 The repository already includes the generated data, so `streamlit run app.py` works straight away.
 
 ## Repository layout
@@ -154,6 +180,7 @@ inbox/        report inbox builder
 data/         traces.jsonl, reports.json, ground_truth.csv (labels: tests only, never in the workbench)
 sql/          scope queries (DuckDB)
 analysis/     database loader, triage, calibration maths
+detector/     failure detector: log parser, signs, training, example logs
 evals/        incident-derived eval cases and runner
 results/      eval results
 casebook/     case files, escalation note, handoff ticket
@@ -163,5 +190,8 @@ tests/        checks on detectors, guards, kappa and reproducibility
 ui/           session-log rendering and the walkthrough
 app.py        Streamlit workbench
 ```
+
+Agent logs: Cemri et al., *Why Do Multi-Agent LLM Systems Fail?* (2025), MAST-Data, CC BY 4.0. The example logs in
+`detector/examples/` were split into turns; `detector/features.csv` holds measurements derived from the full set.
 
 Built by Devanshi Shah with Python, DuckDB, pandas and Streamlit, using Claude Code.

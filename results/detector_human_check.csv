@@ -1,0 +1,20 @@
+round,framework,trace_id,turns,readable,repeats,score,flagged,human_votes,human_looping
+Round 1,AppWorld,0,19,True,0,0.191,False,3,True
+Round 1,HyperAgent,1,1,False,0,0.151,False,3,True
+Round 1,AG2,2,10,True,3,0.7,True,3,True
+Round 1,ChatDev,3,26,True,6,0.792,True,3,True
+Round 1,MetaGPT,4,1,False,0,0.136,False,3,True
+Round 2,AppWorld,5,33,True,5,0.442,False,0,False
+Round 2,HyperAgent,6,1,False,0,0.136,False,0,False
+Round 2,AG2,7,4,True,0,0.136,False,0,False
+Round 2,ChatDev,8,26,True,6,0.792,True,0,False
+Round 2,MetaGPT,9,1,False,0,0.136,False,0,False
+Round 3,HyperAgent,10,1,False,0,0.136,False,1,False
+Round 3,AppWorld,11,44,True,2,0.276,False,1,False
+Round 3,AG2,12,8,True,0,0.136,False,1,False
+Round 3,ChatDev,13,27,True,2,0.615,True,0,False
+Round 3,MetaGPT,14,1,False,0,0.136,False,0,False
+Generlazability,ChatDev,15,30,True,9,0.877,True,0,False
+Generlazability,MetaGPT,16,7,True,0,0.24,False,0,False
+Generlazability,GAIA,17,13,True,1,0.276,False,0,False
+Generlazability,GAIA,18,74,True,13,0.53,True,0,False

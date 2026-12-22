@@ -1,0 +1,42 @@
+[
+ {
+  "kind": "hit",
+  "title": "Stuck on the same error",
+  "framework": "AG2",
+  "llm": "GPT-4o",
+  "benchmark": "Olympiad",
+  "trace_id": 185,
+  "task": "eight students attend a harper valley arml practice at the e",
+  "judge_says_looping": true
+ },
+ {
+  "kind": "clean",
+  "title": "Error, then a recovery",
+  "framework": "AG2",
+  "llm": "GPT-4o",
+  "benchmark": "Olympiad",
+  "trace_id": 201,
+  "task": "some portions of the line y 4 x lie below the curve y 10 pi ",
+  "judge_says_looping": false
+ },
+ {
+  "kind": "false_alarm",
+  "title": "Review rounds that look like a loop",
+  "framework": "ChatDev",
+  "llm": "GPT-4o",
+  "benchmark": "ProgramDev",
+  "trace_id": 29,
+  "task": "implement the classic mastermind code breaking game the comp",
+  "judge_says_looping": false
+ },
+ {
+  "kind": "miss",
+  "title": "A loop the detector misses",
+  "framework": "AG2",
+  "llm": "GPT-4o",
+  "benchmark": "Olympiad",
+  "trace_id": 28,
+  "task": "find the maximal value of s sqrt 3 frac a b 7 sqrt 3 frac b ",
+  "judge_says_looping": true
+ }
+]

@@ -1,0 +1,32 @@
+{
+ "problem": "looping",
+ "signs": [
+  "repeat_turns",
+  "dup_lines"
+ ],
+ "trained_on_logs": 1532,
+ "held_out_tasks": [
+  "eight students attend a harper valley arml practice at the e",
+  "find the maximal value of s sqrt 3 frac a b 7 sqrt 3 frac b ",
+  "implement the classic mastermind code breaking game the comp",
+  "some portions of the line y 4 x lie below the curve y 10 pi "
+ ],
+ "mean": [
+  0.113008,
+  0.292067
+ ],
+ "scale": [
+  0.185993,
+  0.285945
+ ],
+ "coef": [
+  1.22186,
+  0.71204
+ ],
+ "intercept": -0.38623,
+ "bands": {
+  "low": 0.0,
+  "medium": 0.2,
+  "high": 0.5
+ }
+}
